@@ -1,3 +1,9 @@
+/*  Jeff Weimer
+    Module 2 Assignment 2
+    9/7/2025
+ */
+import java.util.Scanner;
+
 abstract class GeometricObject {
     private String color = "White";
     private boolean filled;
@@ -92,4 +98,31 @@ class Triangle extends GeometricObject{
         return "Triangle: Side 1 = " + side1 + " Side 2 = " + side2 + " Side 3 = " + side3;
     }
 }
+
+  class TestTriangle {
+        public static void main(String[] args){
+            Scanner input = new Scanner(System.in);
+            //ask user for triangle sides
+            System.out.println("Enter three sides of the triangle: ");
+            double side1 = input.nextDouble();
+            double side2 = input.nextDouble();
+            double side3 = input.nextDouble();
+            //ask user for color
+            System.out.println("Enter the color: ");
+            String color = input.next();
+            //ask user for filled status
+            System.out.println("Is the triangle filled? (true/false)");
+            boolean filled = input.nextBoolean();
+
+            Triangle triangle = new Triangle(side1, side2, side3, color, filled);
+
+            System.out.println("\n"+ triangle.toString());
+            System.out.printf("Area: %.2f%n", triangle.getPerimeter());
+            System.out.printf("Perimeter: %.2f%n", triangle.getPerimeter());
+            System.out.println("Color: " + triangle.getColor());
+            System.out.println("Filled: " + triangle.isFilled());
+            input.close();
+        }
+    }
+
 
