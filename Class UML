@@ -1,0 +1,29 @@
+classDiagram
+    GeometricObject <|-- Triangle
+    GeometricObject : - String color = "White"
+    GeometricObject : - boolean filled
+
+    GeometricObject : + GeometricObject()
+    GeometricObject : + GeometricObject( string color, boolean filled)
+    GeometricObject : + getColor() string
+    GeometricObject : + setColor(String color) void
+    GeometricObject : + isFilled() boolean
+    GeometricObject : + setFilled(boolean filled) void
+    GeometricObject : + getArea() double
+    GeometricObject : +getPerimeter() double
+
+    class Triangle{
+      - double side1 = 1.0
+      - double side2 = 1.0
+      - double side3 = 1.0
+      + Triangle()
+      + Triangle(double side1, double side2, double side3)
+      + Triangle(double side1, double side2, double side3, string color, boolean filled)
+      + getSide1() double
+      + getSide2() double
+      + getSide3() double
+      + getArea() double
+      + getPerimeter() double
+      + toString() string
+    }
+
